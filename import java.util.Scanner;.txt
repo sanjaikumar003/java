@@ -1,0 +1,82 @@
+import java.util.Scanner;
+class demo{
+    static final int initialcapacity=16;
+    private int arr[];
+    private int size;
+    private int capacity;
+    demo(){
+        size=0;
+        arr=new int[initialcapacity];
+        capacity=initialcapacity;
+    }
+    public void add(int val){
+        if(size==capacity)
+        expandArray();
+        arr[size++]=val;
+
+    }
+    private void expandArray(){
+        capacity*=2;
+        arr= java.util.Arrays.copyOf(arr,capacity);
+    }
+    public void display(){
+        for(int i=0;i<size;i++)
+        System.out.println(arr[i]+" ");
+    }
+
+
+}
+public class dsa {
+    
+
+    public static void main(String[] args) {
+        int val,pos;
+        demo list=new demo();
+        Scanner scanner=new Scanner(System.in);
+        while (true) { 
+            System.out.println("\n---list menu---\n");
+            System.out.println("\n 1.insert at end \n");
+            System.out.println("2.insetr at specific position \n");
+            System.out.println("3. display the list \n");
+            System.out.println("4.del from beginning\n ");
+            System.out.println("exit \n");
+            System.out.println("\n---");
+            System.out.println("entr your choice:\t");
+            int choice=scanner.nextInt();
+            switch(choice){
+                case 1:System.out.println("entrer the data");
+                val=scanner.nextInt();
+                list.add(val);
+                break;
+                case 2:list.display();
+                break;
+                case 3:System.out.println("enter pos(start at 0)");
+                
+                pos=scanner.nextInt();
+                if(pos<0){
+                    System.out.println("invalid position" );
+                    break;
+                }
+                System.out.println("enter tht data:");
+                val=scanner.nextInt();
+                //List.insertAtpos(pos,val);
+                break;
+                case 4:System.out.println("enter pos(start at 0)");
+                pos=scanner.nextInt();
+                if(pos<0){
+                    System.out.println("invalid position ");
+                    break;
+                }
+                //list.deleteAtpos(pos);
+                break;
+                case 5:System.exit(0);
+               default: System.out.println("invalid choice");
+        
+       
+        }
+
+        
+    }
+    
+}
+}
